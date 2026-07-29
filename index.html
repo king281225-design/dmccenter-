@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMC CENTER — Learn Smarter with Personalized Education</title>
+<meta name="description" content="Small-batch, personalized online coaching for Classes 6–12. Only 5 students per batch, weekly tests, live interactive classes.">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<!--
+  ===== RAZORPAY CONFIGURATION =====
+  Set your live/test Key ID below. NEVER put your Key SECRET in this file —
+  the secret must only ever live on a server, used to create orders and verify
+  payment signatures. This file only uses the public Key ID, which is safe
+  client-side. See the notes near the closing </body> tag for backend setup.
+-->
+<script>
+  window.DMC_CONFIG = {
+    RAZORPAY_KEY_ID: "rzp_live_R8noZ3gGk9IhNd",
+    CREATE_ORDER_ENDPOINT: "/api/create-order",
+    VERIFY_PAYMENT_ENDPOINT: "/api/verify-payment",
+    WHATSAPP_NUMBER: "918076659980"
+  };
+</script>
+<style>
+  :root{
+    --primary:#4F46E5;
+    --primary-dark:#4038c7;
+    --secondary:#14B8A6;
+    --accent:#F59E0B;
+    --bg:#F8FAFC;
+    --card:#FFFFFF;
+    --text:#1E293B;
+    --text-2:#64748B;
+    --success:#10B981;
+    --radius-lg:24px;
+    --radius-md:16px;
+    --radius-sm:10px;
+    --shadow-soft:0 4px 24px rgba(30,41,59,0.06);
+    --shadow-lift:0 20px 40px rgba(79,70,229,0.14);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif; margin:0; color:var(--text); line-height:1.15;}
+  p{margin:0; color:var(--text-2); line-height:1.65;}
+  a{text-decoration:none; color:inherit;}
+  ul{margin:0; padding:0; list-style:none;}
+  button{font-family:inherit; cursor:pointer;}
+  img{max-width:100%; display:block;}
+  section{position:relative;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--primary); background:rgba(79,70,229,0.08);
+    padding:6px 14px; border-radius:999px; margin-bottom:16px;
+  }
+  .section-head{max-width:640px; margin:0 auto 48px; text-align:center;}
+  .section-head h2{font-size:clamp(28px,4vw,40px); font-weight:700;}
+  .section-head p{margin-top:14px; font-size:17px;}
+
+  :focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:6px;}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:15px 30px; border-radius:999px; font-weight:600; font-size:15.5px;
+    border:none; transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--primary),#6C63F3);
+    color:#fff; box-shadow:0 10px 24px rgba(79,70,229,0.28);
+    animation:pulse-soft 2.8s ease-in-out infinite;
+  }
+  .btn-primary:hover{transform:translateY(-3px) scale(1.02); box-shadow:0 16px 30px rgba(79,70,229,0.36); animation-play-state:paused;}
+  .btn-secondary{
+    background:#fff; color:var(--primary); border:2px solid #E4E1FB;
+  }
+  .btn-secondary:hover{transform:translateY(-3px); border-color:var(--primary); box-shadow:var(--shadow-soft);}
+  @keyframes pulse-soft{
+    0%,100%{box-shadow:0 10px 24px rgba(79,70,229,0.28);}
+    50%{box-shadow:0 10px 30px rgba(79,70,229,0.5);}
+  }
+
+  /* ===== INTRO LOADER ===== */
+  #intro{
+    position:fixed; inset:0; z-index:9999;
+    background:linear-gradient(160deg,#EFF0FF 0%, #F8FAFC 60%);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    transition:opacity .9s var(--ease), visibility .9s;
+  }
+  #intro.hide{opacity:0; visibility:hidden; pointer-events:none;}
+  .intro-particles{position:absolute; inset:0; overflow:hidden;}
+  .intro-particles span{
+    position:absolute; font-size:26px; opacity:0; bottom:-40px;
+    animation:floatUp 6s ease-in infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg); opacity:0;}
+    10%{opacity:.85;}
+    90%{opacity:.6;}
+    100%{transform:translateY(-115vh) rotate(30deg); opacity:0;}
+  }
+  .intro-logo{
+    width:132px; height:132px; border-radius:32px;
+    background:#FFFDF7;
+    display:flex; align-items:center; justify-content:center; padding:14px;
+    box-shadow:0 0 0 0 rgba(79,70,229,.4), 0 20px 40px rgba(79,70,229,.22);
+    animation:logoZoom 1.4s var(--ease) forwards, glow 2s ease-in-out infinite 1.4s;
+    z-index:2;
+  }
+  .intro-logo img{width:100%; height:100%; object-fit:contain;}
+  @keyframes logoZoom{
+    0%{transform:scale(.4); opacity:0;}
+    60%{transform:scale(1.08); opacity:1;}
+    100%{transform:scale(1); opacity:1;}
+  }
+  @keyframes glow{
+    0%,100%{box-shadow:0 0 0 0 rgba(79,70,229,.35), 0 20px 40px rgba(79,70,229,.3);}
+    50%{box-shadow:0 0 0 22px rgba(79,70,229,0), 0 20px 40px rgba(79,70,229,.3);}
+  }
+  .intro-text{
+    margin-top:26px; font-family:'Poppins',sans-serif; font-weight:700; font-size:22px;
+    color:var(--text); opacity:0; animation:riseIn .8s var(--ease) forwards .9s; text-align:center; z-index:2;
+  }
+  .intro-sub{
+    margin-top:8px; font-size:15px; color:var(--text-2); opacity:0;
+    animation:riseIn .8s var(--ease) forwards 1.2s; z-index:2;
+  }
+  @keyframes riseIn{ to{opacity:1; transform:translateY(0);} from{opacity:0; transform:translateY(14px);} }
+  .intro-bar{
+    width:180px; height:4px; border-radius:4px; background:#E2E1FA; margin-top:26px; overflow:hidden; z-index:2;
+  }
+  .intro-bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--primary),var(--secondary)); border-radius:4px; animation:loadbar 3.6s var(--ease) forwards;}
+  @keyframes loadbar{to{width:100%;}}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky; top:0; z-index:500;
+    background:rgba(248,250,252,0.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(30,41,59,0.06);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1180px; margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:44px; height:44px; border-radius:12px; background:#FFFDF7; border:1px solid #EFEEFB;
+    display:flex; align-items:center; justify-content:center; padding:5px;
+    flex-shrink:0;
+  }
+  .brand-mark img{width:100%; height:100%; object-fit:contain;}
+  .footer-brand .brand-mark{background:#fff;}
+  .brand-name{font-family:'Poppins',sans-serif; font-weight:700; font-size:18px;}
+  .brand-name small{display:block; font-family:'Inter',sans-serif; font-weight:500; font-size:11px; color:var(--text-2); letter-spacing:.04em;}
+  .nav-links{display:flex; align-items:center; gap:30px;}
+  .nav-links a{font-size:15px; font-weight:500; color:var(--text); position:relative; padding:4px 0;}
+  .nav-links a::after{content:'';position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--primary); transition:width .3s var(--ease);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-actions{display:flex; align-items:center; gap:16px;}
+  .nav-cta{padding:12px 24px; font-size:14.5px;}
+  .hamburger{display:none; flex-direction:column; gap:5px; background:none; border:none; padding:6px;}
+  .hamburger span{width:24px; height:2.4px; background:var(--text); border-radius:2px; transition:.3s;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; padding:76px 24px 60px; overflow:hidden;
+    background:radial-gradient(ellipse at 80% -10%, rgba(79,70,229,.10), transparent 55%),
+               radial-gradient(ellipse at 0% 20%, rgba(20,184,166,.10), transparent 50%);
+  }
+  .hero-float{position:absolute; inset:0; pointer-events:none; z-index:0;}
+  .hero-float .fl{position:absolute; animation:drift 9s ease-in-out infinite; opacity:.85;}
+  @keyframes drift{0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-22px) rotate(6deg);}}
+  .hero-grid{position:relative; z-index:1; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; max-width:1180px; margin:0 auto;}
+  .hero-copy h1{font-size:clamp(34px,4.6vw,54px); font-weight:800; letter-spacing:-.02em;}
+  .hero-copy h1 em{font-style:normal; background:linear-gradient(90deg,var(--primary),var(--secondary)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .hero-copy p.lead{margin-top:18px; font-size:18px; max-width:520px;}
+  .hero-badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+  .hero-badges span{
+    display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:var(--text);
+    background:#fff; border:1px solid #ECEBFB; padding:9px 14px; border-radius:999px; box-shadow:var(--shadow-soft);
+  }
+  .hero-badges span i{width:7px; height:7px; border-radius:50%; background:var(--success); display:inline-block;}
+  .hero-ctas{display:flex; gap:16px; margin-top:30px; flex-wrap:wrap;}
+
+  .hero-visual{position:relative;}
+  .hero-illustration{
+    background:linear-gradient(160deg,#fff, #F1F0FE);
+    border-radius:32px; padding:30px; box-shadow:var(--shadow-lift); position:relative; z-index:1;
+  }
+  .hero-illustration svg{width:100%; height:auto; display:block;}
+
+  .inquiry-card{
+    background:#fff; border-radius:var(--radius-lg); box-shadow:var(--shadow-lift);
+    padding:26px; margin-top:-46px; position:relative; z-index:2; border:1px solid #EFEEFB;
+  }
+  .inquiry-card h3{font-size:18px; font-weight:700;}
+  .inquiry-card p{font-size:13.5px; margin-top:4px;}
+  .inquiry-form{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;}
+  .inquiry-form input, .inquiry-form select{
+    grid-column:span 1; width:100%; padding:13px 14px; border-radius:12px; border:1.6px solid #E6E5F5;
+    font-family:'Inter',sans-serif; font-size:14.5px; background:#FBFBFF; transition:border-color .25s;
+  }
+  .inquiry-form input:focus, .inquiry-form select:focus{border-color:var(--primary); outline:none;}
+  .inquiry-form .full{grid-column:1 / -1;}
+  .inquiry-form button{grid-column:1/-1; margin-top:2px;}
+  .form-success{display:none; align-items:center; gap:10px; background:#ECFDF5; color:#047857; padding:12px 16px; border-radius:12px; font-size:14px; font-weight:600; margin-top:14px;}
+  .form-success.show{display:flex; animation:riseIn .5s var(--ease);}
+
+  /* ===== TRUST COUNTERS ===== */
+  .trust{padding:50px 24px; background:#fff; border-top:1px solid #EFEFF6; border-bottom:1px solid #EFEFF6;}
+  .trust-grid{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); gap:20px; text-align:center;}
+  .trust-item .num{font-family:'Poppins',sans-serif; font-weight:800; font-size:clamp(26px,3vw,36px); color:var(--primary);}
+  .trust-item .label{margin-top:6px; font-size:13.5px; color:var(--text-2); font-weight:500;}
+
+  /* ===== WHY CHOOSE ===== */
+  .why{padding:100px 24px 90px;}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; max-width:1180px; margin:0 auto;}
+  .why-card{
+    background:var(--card); border-radius:var(--radius-md); padding:28px 24px; box-shadow:var(--shadow-soft);
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease); border:1px solid #F0EFFA;
+  }
+  .why-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-lift);}
+  .why-icon{
+    width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background:rgba(79,70,229,.09); margin-bottom:16px; color:var(--primary);
+  }
+  .why-card h4{font-size:16.5px; font-weight:700; margin-bottom:8px;}
+  .why-card p{font-size:14px;}
+
+  /* ===== COURSES ===== */
+  .courses{padding:90px 24px; background:linear-gradient(180deg,#F8FAFC, #F1F3FA);}
+  .course-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; max-width:1180px; margin:0 auto;}
+  .course-card{
+    background:#fff; border-radius:var(--radius-lg); padding:30px 26px; box-shadow:var(--shadow-soft);
+    display:flex; flex-direction:column; transition:transform .4s var(--ease), box-shadow .4s var(--ease); border:1px solid #F0EFFA;
+    position:relative;
+  }
+  .course-card.popular{border:2px solid var(--primary);}
+  .popular-tag{
+    position:absolute; top:-13px; left:50%; transform:translateX(-50%);
+    background:var(--accent); color:#fff; font-size:11.5px; font-weight:700; padding:5px 14px; border-radius:999px; letter-spacing:.03em;
+  }
+  .course-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-lift);}
+  .course-card h3{font-size:19px; font-weight:700;}
+  .course-sub{font-size:13px; color:var(--secondary); font-weight:600; margin-top:4px;}
+  .course-price{margin-top:16px; font-family:'Poppins',sans-serif; font-weight:800; font-size:28px; color:var(--text);}
+  .course-price span{font-size:13px; font-weight:500; color:var(--text-2);}
+  .price-tiers{margin-top:12px; display:flex; flex-direction:column; gap:6px;}
+  .price-tiers div{display:flex; justify-content:space-between; font-size:13px; padding:7px 10px; background:#F8F8FE; border-radius:8px;}
+  .price-tiers div b{color:var(--text); font-weight:700;}
+  .course-features{margin-top:18px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .course-features li{display:flex; align-items:flex-start; gap:8px; font-size:13.5px; color:var(--text-2);}
+  .course-features li svg{flex-shrink:0; margin-top:2px; color:var(--success);}
+  .course-card .btn{margin-top:22px; width:100%;}
+
+  /* ===== PROCESS TIMELINE ===== */
+  .process{padding:90px 24px;}
+  .timeline{max-width:900px; margin:0 auto; position:relative;}
+  .timeline::before{
+    content:''; position:absolute; left:27px; top:12px; bottom:12px; width:2px;
+    background:repeating-linear-gradient(180deg,#D9D7F6 0 8px, transparent 8px 16px);
+  }
+  .t-step{display:flex; gap:22px; padding-bottom:44px; position:relative;}
+  .t-step:last-child{padding-bottom:0;}
+  .t-num{
+    width:56px; height:56px; border-radius:50%; background:#fff; border:2px solid var(--primary); color:var(--primary);
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:19px; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; z-index:1; transition:background .4s, color .4s;
+  }
+  .t-step.active .t-num{background:var(--primary); color:#fff;}
+  .t-body h4{font-size:17px; font-weight:700; margin-top:12px;}
+  .t-body p{margin-top:6px; font-size:14.5px; max-width:520px;}
+
+  /* ===== PERFORMANCE ===== */
+  .performance{padding:90px 24px; background:linear-gradient(180deg,#F1F3FA,#F8FAFC);}
+  .perf-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; max-width:1100px; margin:0 auto; align-items:center;}
+  .perf-card{background:#fff; border-radius:var(--radius-lg); padding:30px; box-shadow:var(--shadow-soft);}
+  .perf-row{margin-bottom:20px;}
+  .perf-row:last-child{margin-bottom:0;}
+  .perf-row .lbl{display:flex; justify-content:space-between; font-size:13.5px; font-weight:600; margin-bottom:8px;}
+  .perf-row .lbl span:last-child{color:var(--primary);}
+  .bar-track{height:10px; border-radius:999px; background:#EEEDFA; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:999px; width:0%; background:linear-gradient(90deg,var(--primary),var(--secondary)); transition:width 1.4s var(--ease);}
+  .perf-text h2{font-size:clamp(26px,3.4vw,34px);}
+  .perf-text p{margin-top:14px; font-size:16px;}
+  .perf-stats{display:flex; gap:28px; margin-top:26px;}
+  .perf-stats div b{font-family:'Poppins',sans-serif; display:block; font-size:26px; color:var(--secondary); font-weight:800;}
+  .perf-stats div span{font-size:12.5px; color:var(--text-2);}
+
+  /* ===== TESTIMONIALS (infinite marquee, glass cards) ===== */
+  .testimonials{padding:90px 0;}
+  .t-track-wrap{
+    max-width:100%; margin:0 auto; overflow:hidden; position:relative;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .t-track{display:flex; gap:22px; width:max-content; animation:marquee 42s linear infinite; padding:6px 4px 20px;}
+  .t-track-wrap.paused .t-track, .t-track-wrap:hover .t-track{animation-play-state:paused;}
+  @keyframes marquee{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .t-card{
+    width:340px; flex-shrink:0; padding:26px;
+    background:rgba(255,255,255,0.65);
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:var(--radius-md);
+    box-shadow:0 10px 30px rgba(79,70,229,0.08);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  .t-card:hover{transform:translateY(-6px); box-shadow:0 20px 40px rgba(79,70,229,0.16);}
+  .t-stars{color:var(--accent); font-size:14px; letter-spacing:2px;}
+  .t-quote{margin-top:12px; font-size:14px; color:var(--text); line-height:1.7;}
+  .t-person{display:flex; align-items:center; gap:12px; margin-top:20px;}
+  .t-avatar{
+    width:44px; height:44px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:14px; font-family:'Poppins',sans-serif;
+    position:relative; overflow:hidden;
+  }
+  .t-avatar svg{position:absolute; bottom:-2px; width:30px; height:30px;}
+  .t-person b{font-size:13.5px; display:block;}
+  .t-person span{font-size:12px; color:var(--text-2);}
+  .t-hint{text-align:center; font-size:12.5px; color:var(--text-2); margin-top:18px;}
+  @media (max-width:640px){
+    .t-track{animation-duration:28s;}
+    .t-card{width:82vw;}
+  }
+
+  /* ===== FAQ ===== */
+  .faq{padding:90px 24px; background:linear-gradient(180deg,#F8FAFC,#F1F3FA);}
+  .faq-list{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:12px;}
+  .faq-item{background:#fff; border-radius:14px; border:1px solid #F0EFFA; overflow:hidden; box-shadow:var(--shadow-soft);}
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; padding:19px 22px; display:flex; justify-content:space-between; align-items:center;
+    font-size:15.5px; font-weight:600; color:var(--text);
+  }
+  .faq-q .plus{width:22px; height:22px; flex-shrink:0; position:relative; margin-left:14px;}
+  .faq-q .plus::before, .faq-q .plus::after{content:''; position:absolute; background:var(--primary); border-radius:2px; transition:transform .35s var(--ease);}
+  .faq-q .plus::before{width:14px; height:2px; top:10px; left:4px;}
+  .faq-q .plus::after{width:2px; height:14px; left:10px; top:4px;}
+  .faq-item.open .faq-q .plus::after{transform:rotate(90deg); opacity:0;}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .4s var(--ease);}
+  .faq-a p{padding:0 22px 20px; font-size:14.5px;}
+
+  /* ===== FINAL CTA ===== */
+  .final-cta{
+    padding:90px 24px; text-align:center; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,var(--primary),#5B52F0 55%, var(--secondary));
+  }
+  .final-cta::before, .final-cta::after{
+    content:''; position:absolute; border-radius:50%; background:rgba(255,255,255,.08); animation:drift 8s ease-in-out infinite;
+  }
+  .final-cta::before{width:260px; height:260px; top:-90px; left:-60px;}
+  .final-cta::after{width:200px; height:200px; bottom:-70px; right:-40px; animation-delay:2s;}
+  .final-cta h2{color:#fff; font-size:clamp(28px,4vw,40px); position:relative; z-index:1;}
+  .final-cta p{color:rgba(255,255,255,.88); margin-top:14px; font-size:17px; position:relative; z-index:1;}
+  .final-cta .btn-primary{background:#fff; color:var(--primary); margin-top:30px; position:relative; z-index:1; box-shadow:0 14px 30px rgba(0,0,0,.18); animation:none;}
+  .final-cta .btn-primary:hover{transform:translateY(-3px) scale(1.03);}
+
+  /* ===== FOOTER ===== */
+  footer{background:#161A2E; color:#B7BBD4; padding:64px 24px 26px;}
+  .footer-grid{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr 1.2fr 1fr; gap:36px;}
+  .footer-brand .brand-name{color:#fff;}
+  .footer-brand p{margin-top:14px; font-size:13.5px; color:#8B8FAE; max-width:280px;}
+  footer h5{color:#fff; font-family:'Poppins',sans-serif; font-size:14.5px; font-weight:600; margin-bottom:16px;}
+  footer ul li{margin-bottom:10px;}
+  footer ul li a{font-size:13.5px; color:#B7BBD4; transition:color .25s;}
+  footer ul li a:hover{color:#fff;}
+  .footer-contact li{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; margin-bottom:14px; color:#B7BBD4;}
+  .footer-contact li svg{flex-shrink:0; margin-top:2px; color:var(--secondary);}
+  .social-row{display:flex; gap:10px; margin-top:6px;}
+  .social-row a{
+    width:38px; height:38px; border-radius:10px; background:rgba(255,255,255,.06); display:flex; align-items:center; justify-content:center;
+    transition:transform .3s var(--ease), background .3s;
+  }
+  .social-row a:hover{background:var(--primary); transform:translateY(-3px);}
+  .footer-bottom{max-width:1180px; margin:44px auto 0; padding-top:22px; border-top:1px solid rgba(255,255,255,.08); font-size:12.5px; color:#7B7FA0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  /* ===== FLOATING WIDGETS ===== */
+  .wa-float{
+    position:fixed; right:22px; bottom:22px; z-index:400; width:58px; height:58px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(37,211,102,.4);
+    animation:bob 2.6s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+  .mobile-sticky-cta{
+    display:none; position:fixed; left:0; right:0; bottom:0; z-index:400; padding:12px 16px;
+    background:#fff; box-shadow:0 -8px 24px rgba(0,0,0,.08); border-top:1px solid #EFEFF6;
+  }
+  .mobile-sticky-cta .btn{width:100%;}
+
+  /* Exit intent popup */
+  .exit-overlay{
+    position:fixed; inset:0; background:rgba(22,26,46,.55); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px;
+    backdrop-filter:blur(3px);
+  }
+  .exit-overlay.show{display:flex; animation:fadeBg .3s ease;}
+  @keyframes fadeBg{from{opacity:0;} to{opacity:1;}}
+  .exit-card{
+    background:#fff; border-radius:24px; max-width:420px; width:100%; padding:34px 30px; text-align:center; position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,.25); animation:riseIn .4s var(--ease);
+  }
+  .exit-close{position:absolute; top:14px; right:16px; background:none; border:none; font-size:20px; color:var(--text-2); cursor:pointer;}
+  .exit-card h3{font-size:21px; font-weight:700;}
+  .exit-card p{margin-top:10px; font-size:14.5px;}
+  .exit-card .btn{margin-top:22px; width:100%;}
+
+  /* ===== PAYMENT RESULT MODAL ===== */
+  .pay-overlay{
+    position:fixed; inset:0; background:rgba(22,26,46,.6); z-index:1100; display:none; align-items:center; justify-content:center; padding:20px;
+    backdrop-filter:blur(3px);
+  }
+  .pay-overlay.show{display:flex; animation:fadeBg .3s ease;}
+  .pay-card{
+    background:#fff; border-radius:24px; max-width:440px; width:100%; padding:34px 30px; position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,.25); animation:riseIn .4s var(--ease); text-align:center;
+  }
+  .pay-close{position:absolute; top:14px; right:16px; background:none; border:none; font-size:20px; color:var(--text-2); cursor:pointer;}
+  .pay-icon{width:64px; height:64px; border-radius:50%; margin:0 auto 16px; display:flex; align-items:center; justify-content:center; font-size:30px;}
+  .pay-icon.ok{background:#ECFDF5; color:var(--success);}
+  .pay-icon.err{background:#FEF2F2; color:#DC2626;}
+  .pay-card h3{font-size:20px; font-weight:700;}
+  .pay-card p.pay-msg{margin-top:8px; font-size:14px;}
+  .receipt{
+    margin-top:20px; background:#F8FAFC; border-radius:14px; padding:18px; text-align:left; font-size:13px;
+  }
+  .receipt div{display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed #E2E1FA;}
+  .receipt div:last-child{border-bottom:none;}
+  .receipt div span:first-child{color:var(--text-2);}
+  .receipt div span:last-child{font-weight:600;}
+  .pay-actions{display:flex; gap:10px; margin-top:22px;}
+  .pay-actions .btn{flex:1; padding:12px 16px; font-size:14px;}
+
+  /* ===== WEEKLY SCHEDULE ===== */
+  .schedule{padding:90px 24px; background:#fff;}
+  .schedule-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:1100px; margin:0 auto;}
+  .sched-card{
+    border-radius:var(--radius-lg); padding:32px 26px; box-shadow:var(--shadow-soft); border:1px solid #F0EFFA;
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease); position:relative; overflow:hidden;
+  }
+  .sched-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-lift);}
+  .sched-card .sched-days{font-size:12.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--text-2);}
+  .sched-card .sched-icon{font-size:36px; margin:16px 0 10px; display:inline-block; animation:bob 3s ease-in-out infinite;}
+  .sched-card h4{font-size:19px; font-weight:700;}
+  .sched-card p{margin-top:8px; font-size:14px;}
+  .sched-weekday{background:linear-gradient(160deg,#fff,#F1F0FE);}
+  .sched-weekday::after{content:'';position:absolute; top:-30px; right:-30px; width:100px; height:100px; border-radius:50%; background:rgba(79,70,229,.08);}
+  .sched-sat{background:linear-gradient(160deg,#fff,#FFF6E8);}
+  .sched-sat::after{content:'';position:absolute; top:-30px; right:-30px; width:100px; height:100px; border-radius:50%; background:rgba(245,158,11,.1);}
+  .sched-sun{background:linear-gradient(160deg,#fff,#EAFBF6);}
+  .sched-sun::after{content:'';position:absolute; top:-30px; right:-30px; width:100px; height:100px; border-radius:50%; background:rgba(20,184,166,.1);}
+
+  /* Fade in on scroll */
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:1024px){
+    .why-grid, .course-grid, .schedule-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-grid{grid-template-columns:repeat(3,1fr); row-gap:26px;}
+    .perf-grid{grid-template-columns:1fr;}
+    .t-card{min-width:calc(50% - 11px);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .nav-links{display:none;}
+    .hamburger{display:flex;}
+  }
+  @media (max-width:640px){
+    .why-grid, .course-grid, .schedule-grid{grid-template-columns:1fr;}
+    .trust-grid{grid-template-columns:repeat(2,1fr);}
+    .inquiry-form{grid-template-columns:1fr;}
+    .t-card{min-width:100%;}
+    .footer-grid{grid-template-columns:1fr;}
+    .mobile-sticky-cta{display:block;}
+    body{padding-bottom:74px;}
+    .nav-actions .nav-cta{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO LOADER ===== -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-particles">
+    <span style="left:8%; animation-delay:.2s;">📘</span>
+    <span style="left:20%; animation-delay:1.4s;">✏️</span>
+    <span style="left:34%; animation-delay:.6s;">🎓</span>
+    <span style="left:48%; animation-delay:2s;">📗</span>
+    <span style="left:62%; animation-delay:1s;">⭐</span>
+    <span style="left:74%; animation-delay:2.4s;">✏️</span>
+    <span style="left:86%; animation-delay:.4s;">📘</span>
+    <span style="left:92%; animation-delay:1.8s;">🎓</span>
+  </div>
+  <div class="intro-logo"><img src="assets/dmc-logo.png" alt="DMC CENTER"></div>
+  <div class="intro-text">Welcome to DMC CENTER</div>
+  <div class="intro-sub">Start your learning journey with us</div>
+  <div class="intro-bar"><i></i></div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <nav class="nav">
+    <a href="#top" class="brand">
+      <div class="brand-mark"><img src="assets/dmc-logo.png" alt="DMC CENTER logo"></div>
+      <div class="brand-name">DMC CENTER<small>Personalized Learning</small></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#why">Why Choose Us</a></li>
+      <li><a href="#performance">Results</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#courses" class="btn btn-primary nav-cta">Enroll Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-float" aria-hidden="true">
+    <svg class="fl" style="top:12%; left:6%; width:46px; animation-delay:0s;" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="30" height="30" rx="3" fill="#4F46E5" opacity=".18"/><rect x="6" y="10" width="30" height="6" rx="3" fill="#4F46E5" opacity=".35"/></svg>
+    <svg class="fl" style="top:60%; left:3%; width:36px; animation-delay:1.5s;" viewBox="0 0 48 48" fill="none"><path d="M8 40 L24 6 L40 40 Z" fill="#F59E0B" opacity=".22"/></svg>
+    <svg class="fl" style="top:22%; right:8%; width:40px; animation-delay:2.5s;" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" fill="#14B8A6" opacity=".18"/></svg>
+    <svg class="fl" style="top:70%; right:14%; width:30px; animation-delay:.8s;" viewBox="0 0 48 48" fill="none"><rect x="10" y="8" width="28" height="34" rx="3" fill="#4F46E5" opacity=".15"/></svg>
+    <svg class="fl" style="top:44%; left:46%; width:24px; animation-delay:3s;" viewBox="0 0 48 48" fill="none"><path d="M24 4l4 14h14l-11 9 4 15-11-9-11 9 4-15-11-9h14z" fill="#F59E0B" opacity=".28"/></svg>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">🎓 Admissions Open — Classes 6th to 12th</div>
+      <h1>Learn Smarter with <em>Personalized</em> Education</h1>
+      <p class="lead">Small-batch learning for Classes 6th–12th. Only 5 students per batch means real personal attention, better results, and interactive online classes that actually fit how your child learns.</p>
+      <div class="hero-badges">
+        <span><i></i>Only 5 students per batch</span>
+        <span><i></i>Personal attention</span>
+        <span><i></i>Better results</span>
+        <span><i></i>Interactive online classes</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#courses" class="btn btn-primary">Enroll Now</a>
+        <a href="#courses" class="btn btn-secondary">Explore Courses</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-illustration">
+        <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="210" cy="160" r="150" fill="#EEF0FF"/>
+          <rect x="60" y="210" width="300" height="14" rx="7" fill="#E3E1FA"/>
+          <!-- student 1 -->
+          <g>
+            <circle cx="150" cy="150" r="26" fill="#FCD9B0"/>
+            <path d="M124 150a26 26 0 0152 0" fill="#4F46E5"/>
+            <rect x="126" y="176" width="48" height="46" rx="14" fill="#4F46E5"/>
+            <rect x="108" y="196" width="30" height="60" rx="10" fill="#14B8A6"/>
+          </g>
+          <!-- student 2 -->
+          <g>
+            <circle cx="270" cy="140" r="24" fill="#F6C9A0"/>
+            <path d="M246 140a24 24 0 0148 0" fill="#1E293B"/>
+            <rect x="248" y="164" width="44" height="44" rx="13" fill="#F59E0B"/>
+            <rect x="292" y="184" width="26" height="56" rx="9" fill="#4F46E5"/>
+          </g>
+          <!-- book -->
+          <g transform="translate(180,205)">
+            <rect x="0" y="0" width="70" height="46" rx="6" fill="#fff" stroke="#E3E1FA" stroke-width="2"/>
+            <line x1="35" y1="4" x2="35" y2="42" stroke="#E3E1FA" stroke-width="2"/>
+            <line x1="8" y1="12" x2="28" y2="12" stroke="#C9C6F0" stroke-width="3" stroke-linecap="round"/>
+            <line x1="8" y1="22" x2="28" y2="22" stroke="#C9C6F0" stroke-width="3" stroke-linecap="round"/>
+            <line x1="42" y1="12" x2="62" y2="12" stroke="#B7EDE6" stroke-width="3" stroke-linecap="round"/>
+            <line x1="42" y1="22" x2="62" y2="22" stroke="#B7EDE6" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- floating stars -->
+          <path d="M60 90l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z" fill="#F59E0B" opacity=".7"/>
+          <path d="M360 70l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z" fill="#14B8A6" opacity=".7"/>
+          <circle cx="330" cy="130" r="4" fill="#4F46E5" opacity=".5"/>
+          <circle cx="90" cy="60" r="4" fill="#14B8A6" opacity=".5"/>
+        </svg>
+      </div>
+
+      <div class="inquiry-card" id="contact">
+        <h3>Request a Free Callback</h3>
+        <p>Share a few details — we'll WhatsApp and call you back within 24 hours.</p>
+        <form class="inquiry-form" id="inquiryForm">
+          <input type="text" id="cbStudent" placeholder="Student Name" class="full" required>
+          <input type="text" id="cbParent" placeholder="Parent Name" required>
+          <select id="cbClass" required>
+            <option value="" disabled selected>Class</option>
+            <option>Class 6</option>
+            <option>Class 7</option>
+            <option>Class 8</option>
+            <option>Class 9</option>
+            <option>Class 10</option>
+            <option>Class 11 – Humanities</option>
+            <option>Class 11 – Commerce</option>
+            <option>Class 12 – Humanities</option>
+            <option>Class 12 – Commerce</option>
+          </select>
+          <input type="tel" id="cbMobile" placeholder="Mobile Number" class="full" required pattern="[0-9]{10}" maxlength="10">
+          <select id="cbTime" class="full" required>
+            <option value="" disabled selected>Preferred Callback Time</option>
+            <option>Morning (9 AM – 12 PM)</option>
+            <option>Afternoon (12 PM – 4 PM)</option>
+            <option>Evening (4 PM – 8 PM)</option>
+            <option>Anytime</option>
+          </select>
+          <textarea id="cbMessage" class="full" rows="3" placeholder="Message (optional) — anything you'd like us to know" style="grid-column:1/-1; padding:13px 14px; border-radius:12px; border:1.6px solid #E6E5F5; font-family:'Inter',sans-serif; font-size:14.5px; background:#FBFBFF; resize:vertical;"></textarea>
+          <button type="submit" class="btn btn-primary">Send via WhatsApp <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1z"/></svg></button>
+        </form>
+        <div class="form-success" id="formSuccess">✅ Thanks! We've opened WhatsApp with your details — hit send and our counsellor will call you within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST COUNTERS ===== -->
+<section class="trust">
+  <div class="trust-grid">
+    <div class="trust-item"><div class="num" data-count="1000" data-suffix="+">0</div><div class="label">Students Guided</div></div>
+    <div class="trust-item"><div class="num" data-count="5" data-suffix="">0</div><div class="label">Students Per Batch</div></div>
+    <div class="trust-item"><div class="num" data-count="52" data-suffix="+">0</div><div class="label">Weekly Tests / Year</div></div>
+    <div class="trust-item"><div class="num" data-count="100" data-suffix="%">0</div><div class="label">Personalized Teaching</div></div>
+    <div class="trust-item"><div class="num" data-count="7" data-suffix="/wk">0</div><div class="label">Live Interactive Classes</div></div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE ===== -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why DMC CENTER</div>
+      <h2>Designed around your child, not a classroom of forty</h2>
+      <p>Every part of the program exists to make sure no student is left behind.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon">👥</div><h4>Only 5 Students Per Batch</h4><p>Small enough that every question gets answered — every single class.</p></div>
+      <div class="why-card reveal"><div class="why-icon">🎯</div><h4>Personalized Teacher Attention</h4><p>Teaching paced to how your child actually learns, not the average of the room.</p></div>
+      <div class="why-card reveal"><div class="why-icon">📊</div><h4>Weekly Performance Tests</h4><p>Regular, low-stakes tests that catch gaps before they become problems.</p></div>
+      <div class="why-card reveal"><div class="why-icon">💻</div><h4>Interactive Live Classes</h4><p>Real-time teaching with discussion, not pre-recorded lectures on mute.</p></div>
+      <div class="why-card reveal"><div class="why-icon">💬</div><h4>Doubt Solving Sessions</h4><p>Dedicated time each week just for questions, no rushing to the next topic.</p></div>
+      <div class="why-card reveal"><div class="why-icon">📚</div><h4>NCERT Based Curriculum</h4><p>Aligned to the syllabus your child is actually examined on.</p></div>
+      <div class="why-card reveal"><div class="why-icon">📈</div><h4>Individual Progress Tracking</h4><p>A clear record of strengths and weak spots, tracked topic by topic.</p></div>
+      <div class="why-card reveal"><div class="why-icon">📩</div><h4>Parent Performance Updates</h4><p>Regular updates so you always know exactly how your child is doing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COURSES ===== -->
+<section class="courses" id="courses">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Courses</div>
+      <h2>Choose the batch that fits your class</h2>
+      <p>Every batch — just 5 students, weekly tests, and live interactive classes.</p>
+    </div>
+    <div class="course-grid">
+
+      <div class="course-card reveal">
+        <h3>Class 6th–8th</h3>
+        <div class="course-sub">All Subjects</div>
+        <div class="course-price">₹1999<span>/month</span></div>
+        <ul class="course-features">
+          <li>✔ Only 5 Students</li>
+          <li>✔ Personalized Teaching</li>
+          <li>✔ Weekly Tests</li>
+          <li>✔ Interactive Live Classes</li>
+          <li>✔ Homework Support</li>
+          <li>✔ Performance Tracking</li>
+        </ul>
+        <button class="btn btn-primary" onclick="openRazorpayCheckout('Class 6th–8th (All Subjects)', 1999)">Enroll Now</button>
+      </div>
+
+      <div class="course-card popular reveal">
+        <div class="popular-tag">Most Popular</div>
+        <h3>Class 9th–10th</h3>
+        <div class="course-sub">Maths · Science · Social Science · Hindi · English</div>
+        <div class="course-price">₹2499<span>/month</span></div>
+        <ul class="course-features">
+          <li>✔ Small Batch (5 Students)</li>
+          <li>✔ Weekly Test</li>
+          <li>✔ Exam Preparation</li>
+          <li>✔ Personalized Learning</li>
+          <li>✔ Interactive Live Classes</li>
+        </ul>
+        <button class="btn btn-primary" onclick="openRazorpayCheckout('Class 9th–10th (All Subjects)', 2499)">Enroll Now</button>
+      </div>
+
+      <div class="course-card reveal">
+        <h3>Class 11th–12th</h3>
+        <div class="course-sub">Humanities — English, Pol. Science, Psychology, Sociology</div>
+        <div class="price-tiers">
+          <div><span>Any 2 Subjects</span><b>₹2499/mo</b></div>
+          <div><span>Any 3 Subjects</span><b>₹2999/mo</b></div>
+          <div><span>All 4 Subjects</span><b>₹3499/mo</b></div>
+        </div>
+        <ul class="course-features">
+          <li>✔ Small Batch</li>
+          <li>✔ Live Classes</li>
+          <li>✔ Weekly Assessment</li>
+          <li>✔ Career Guidance</li>
+        </ul>
+        <button class="btn btn-primary" onclick="openRazorpayCheckout('Class 11th–12th Humanities (Any 2 Subjects)', 2499)">Enroll Now</button>
+      </div>
+
+      <div class="course-card reveal">
+        <h3>Class 11th–12th</h3>
+        <div class="course-sub">Commerce — English, Business Studies, Economics</div>
+        <div class="price-tiers">
+          <div><span>Any 2 Subjects</span><b>₹2499/mo</b></div>
+          <div><span>All 3 Subjects</span><b>₹3100/mo</b></div>
+        </div>
+        <ul class="course-features">
+          <li>✔ Interactive Classes</li>
+          <li>✔ Small Batch</li>
+          <li>✔ Weekly Tests</li>
+          <li>✔ Doubt Solving</li>
+        </ul>
+        <button class="btn btn-primary" onclick="openRazorpayCheckout('Class 11th–12th Commerce (Any 2 Subjects)', 2499)">Enroll Now</button>
+      </div>
+
+    </div>
+    <p style="text-align:center; font-size:13px; color:var(--text-2); margin-top:22px;">Choosing a different subject combination? <a href="#contact" style="color:var(--primary); font-weight:600;">Request a callback</a> and we'll set up the right plan before payment.</p>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">How It Works</div>
+      <h2>From sign-up to visible progress, in five steps</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-step reveal"><div class="t-num">1</div><div class="t-body"><h4>Choose Your Course</h4><p>Pick the batch that matches your child's class and subjects.</p></div></div>
+      <div class="t-step reveal"><div class="t-num">2</div><div class="t-body"><h4>Register Online</h4><p>A quick sign-up — our counsellor confirms the best batch timing.</p></div></div>
+      <div class="t-step reveal"><div class="t-num">3</div><div class="t-body"><h4>Attend Live Interactive Classes</h4><p>Join small-group sessions with real-time teaching and discussion.</p></div></div>
+      <div class="t-step reveal"><div class="t-num">4</div><div class="t-body"><h4>Weekly Tests</h4><p>Short, regular tests that track understanding topic by topic.</p></div></div>
+      <div class="t-step reveal"><div class="t-num">5</div><div class="t-body"><h4>Performance Improvement</h4><p>Clear, measurable progress you and your child can both see.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WEEKLY SCHEDULE ===== -->
+<section class="schedule" id="schedule">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Weekly Schedule</div>
+      <h2>A simple rhythm your child can rely on</h2>
+      <p>The same structure, every single week — so studying never feels unpredictable.</p>
+    </div>
+    <div class="schedule-grid">
+      <div class="sched-card sched-weekday reveal">
+        <div class="sched-days">Monday – Friday</div>
+        <span class="sched-icon">📚</span>
+        <h4>Live Interactive Classes</h4>
+        <p>Real-time teaching in small batches, with room for questions and discussion every day.</p>
+      </div>
+      <div class="sched-card sched-sat reveal">
+        <div class="sched-days">Saturday</div>
+        <span class="sched-icon">📝</span>
+        <h4>Weekly Test</h4>
+        <p>A short assessment that shows exactly what's mastered and what needs another look.</p>
+      </div>
+      <div class="sched-card sched-sun reveal">
+        <div class="sched-days">Sunday</div>
+        <span class="sched-icon">🌿</span>
+        <h4>Holiday / Self Revision</h4>
+        <p>A day off from live classes to rest, recharge, or revisit the week at their own pace.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERFORMANCE ===== -->
+<section class="performance" id="performance">
+  <div class="container perf-grid">
+    <div class="perf-text reveal">
+      <div class="eyebrow">Student Performance</div>
+      <h2>Progress you can actually measure</h2>
+      <p>Every student's growth is tracked week over week — attendance, test scores, and topic mastery — so improvement is visible, not assumed.</p>
+      <div class="perf-stats">
+        <div><b>+38%</b><span>Avg. test score growth</span></div>
+        <div><b>96%</b><span>Attendance rate</span></div>
+        <div><b>4.8/5</b><span>Parent satisfaction</span></div>
+      </div>
+    </div>
+    <div class="perf-card reveal">
+      <div class="perf-row">
+        <div class="lbl"><span>Weekly Growth</span><span>82%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-fill="82"></div></div>
+      </div>
+      <div class="perf-row">
+        <div class="lbl"><span>Test Performance</span><span>91%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-fill="91"></div></div>
+      </div>
+      <div class="perf-row">
+        <div class="lbl"><span>Attendance</span><span>96%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-fill="96"></div></div>
+      </div>
+      <div class="perf-row">
+        <div class="lbl"><span>Learning Progress</span><span>88%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-fill="88"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Testimonials</div>
+      <h2>What parents and students say</h2>
+    </div>
+    <div class="t-track-wrap" id="tWrap">
+      <div class="t-track" id="tTrack">
+        <!-- group A -->
+        <div class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">Before joining DMC CENTER, I struggled with Mathematics and Science. Rajat Sir explained every concept in such a simple way that studying became enjoyable. My confidence has increased, and my school performance has improved significantly. The small batch size allows me to ask questions without hesitation. I highly recommend DMC CENTER.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#F59E0B,#F5B942)">CE</div><div><b>Ceira</b><span>Class 9</span></div></div></div>
+        <div class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">The personalized teaching style at DMC CENTER is outstanding. Rajat Sir focuses on every student individually and explains difficult topics with real-life examples. Weekly tests helped me identify my weak areas, and my marks improved consistently. It is one of the best coaching institutes for serious students.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#4F46E5,#6C63F3)">HP</div><div><b>Harpreet</b><span>Class 12</span></div></div></div>
+        <div class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">I love attending classes at DMC CENTER because learning feels fun and easy. The teachers are very kind and always encourage me to do my best. My grades have improved, and I feel much more confident in school.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#14B8A6,#5FD7C7)">SU</div><div><b>Suhani</b><span>Class 6</span></div></div></div>
+        <div class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">The teachers explain everything patiently until every student understands. Rajat Sir makes every class interesting with easy examples. I have become more confident in Mathematics and Science after joining DMC CENTER.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#F59E0B,#4F46E5)">AR</div><div><b>Arvind</b><span>Class 6</span></div></div></div>
+        <div class="t-card"><div class="t-stars">★★★★★</div><p class="t-quote">The teaching methods at DMC CENTER are amazing. Rajat Sir gives personal attention to every student and motivates us to perform better. Weekly tests and regular feedback have helped me improve my overall academic performance.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#14B8A6,#4F46E5)">KA</div><div><b>Kavya</b><span>Class 7</span></div></div></div>
+        <!-- group B (duplicate for seamless infinite loop) -->
+        <div class="t-card" aria-hidden="true"><div class="t-stars">★★★★★</div><p class="t-quote">Before joining DMC CENTER, I struggled with Mathematics and Science. Rajat Sir explained every concept in such a simple way that studying became enjoyable. My confidence has increased, and my school performance has improved significantly. The small batch size allows me to ask questions without hesitation. I highly recommend DMC CENTER.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#F59E0B,#F5B942)">CE</div><div><b>Ceira</b><span>Class 9</span></div></div></div>
+        <div class="t-card" aria-hidden="true"><div class="t-stars">★★★★★</div><p class="t-quote">The personalized teaching style at DMC CENTER is outstanding. Rajat Sir focuses on every student individually and explains difficult topics with real-life examples. Weekly tests helped me identify my weak areas, and my marks improved consistently. It is one of the best coaching institutes for serious students.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#4F46E5,#6C63F3)">HP</div><div><b>Harpreet</b><span>Class 12</span></div></div></div>
+        <div class="t-card" aria-hidden="true"><div class="t-stars">★★★★★</div><p class="t-quote">I love attending classes at DMC CENTER because learning feels fun and easy. The teachers are very kind and always encourage me to do my best. My grades have improved, and I feel much more confident in school.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#14B8A6,#5FD7C7)">SU</div><div><b>Suhani</b><span>Class 6</span></div></div></div>
+        <div class="t-card" aria-hidden="true"><div class="t-stars">★★★★★</div><p class="t-quote">The teachers explain everything patiently until every student understands. Rajat Sir makes every class interesting with easy examples. I have become more confident in Mathematics and Science after joining DMC CENTER.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#F59E0B,#4F46E5)">AR</div><div><b>Arvind</b><span>Class 6</span></div></div></div>
+        <div class="t-card" aria-hidden="true"><div class="t-stars">★★★★★</div><p class="t-quote">The teaching methods at DMC CENTER are amazing. Rajat Sir gives personal attention to every student and motivates us to perform better. Weekly tests and regular feedback have helped me improve my overall academic performance.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#14B8A6,#4F46E5)">KA</div><div><b>Kavya</b><span>Class 7</span></div></div></div>
+      </div>
+    </div>
+    <p class="t-hint">Hover to pause · swipe to browse on mobile</p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions parents ask us most</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">How many students are in one batch?<span class="plus"></span></button>
+        <div class="faq-a"><p>Every batch is capped at 5 students, so each child gets consistent, personal attention from the teacher.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is every class live?<span class="plus"></span></button>
+        <div class="faq-a"><p>Yes, all classes are live and interactive — there are no pre-recorded lectures in the core curriculum.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Are weekly tests included?<span class="plus"></span></button>
+        <div class="faq-a"><p>Yes, weekly tests are included in every course to track progress and catch gaps early.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Will notes be provided?<span class="plus"></span></button>
+        <div class="faq-a"><p>Yes, structured notes aligned to the NCERT curriculum are shared after every class.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can parents track progress?<span class="plus"></span></button>
+        <div class="faq-a"><p>Yes, parents receive regular performance updates covering test scores, attendance, and topic mastery.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <h2>Ready to Improve Your Academic Performance?</h2>
+  <p>Join DMC CENTER today — small batches, personal attention, measurable results.</p>
+  <a href="#contact" class="btn btn-primary">Enroll Now</a>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand" style="margin-bottom:6px;">
+        <div class="brand-mark"><img src="assets/dmc-logo.png" alt="DMC CENTER logo" loading="lazy"></div>
+        <div class="brand-name">DMC CENTER</div>
+      </div>
+      <p>Small-batch, personalized online coaching for Classes 6th–12th. Only 5 students per batch, every batch.</p>
+      <div class="social-row" style="margin-top:18px;">
+        <a href="https://www.instagram.com/d.m.c_007/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="https://www.youtube.com/@DMCCENTER-007" target="_blank" rel="noopener" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l6 3-6 3z" fill="#fff" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/306391422547887?ref=PROFILE_EDIT_xav_ig_profile_page_web" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M15 8h-2a2 2 0 00-2 2v2H9v3h2v7h3v-7h2.2l.8-3H14v-1.5c0-.5.3-1 1-1h1z"/></svg></a>
+        <a href="https://wa.me/918076659980" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#why">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul class="footer-contact">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1z"/></svg> WhatsApp: 8076659980</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 105 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg> Plot No-147, 3rd Floor, Pratap Nagar, New Delhi – 110064</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Batches</h5>
+      <ul>
+        <li><a href="#courses">Class 6th–8th</a></li>
+        <li><a href="#courses">Class 9th–10th</a></li>
+        <li><a href="#courses">Class 11th–12th Humanities</a></li>
+        <li><a href="#courses">Class 11th–12th Commerce</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 DMC CENTER. All rights reserved.</span>
+    <span>Made with care for students &amp; parents.</span>
+  </div>
+</footer>
+
+<!-- ===== FLOATING WIDGETS ===== -->
+<a class="wa-float" href="https://wa.me/918076659980" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4-1.1z"/></svg>
+</a>
+
+<div class="mobile-sticky-cta">
+  <a href="#contact" class="btn btn-primary">Enroll Now — Only 5 Seats Per Batch</a>
+</div>
+
+<!-- Exit intent popup -->
+<div class="exit-overlay" id="exitOverlay">
+  <div class="exit-card">
+    <button class="exit-close" id="exitClose" aria-label="Close">✕</button>
+    <h3>Wait — before you go 👋</h3>
+    <p>Get a free counselling call and find the right batch for your child. Only 5 seats per batch, filling fast.</p>
+    <a href="#contact" class="btn btn-primary" id="exitCta">Claim Free Callback</a>
+  </div>
+</div>
+
+<!-- Payment result (success / failure) -->
+<div class="pay-overlay" id="payOverlay">
+  <div class="pay-card" id="payCard">
+    <button class="pay-close" id="payClose" aria-label="Close">✕</button>
+    <!-- content injected by showPaymentResult() -->
+  </div>
+</div>
+
+<script>
+(function(){
+  // Intro loader
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      document.getElementById('intro').classList.add('hide');
+    }, 3600);
+  });
+
+  // Mobile menu
+  var hamburger = document.getElementById('hamburger');
+  var navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('mobile-open');
+    hamburger.setAttribute('aria-expanded', open);
+    if(open){
+      navLinks.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#fff;padding:20px 24px;gap:18px;box-shadow:0 12px 24px rgba(0,0,0,.08);';
+    } else {
+      navLinks.removeAttribute('style');
+    }
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.removeAttribute('style');
+      navLinks.classList.remove('mobile-open');
+    });
+  });
+
+  // Reveal on scroll
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  // Counters
+  var counters = document.querySelectorAll('.trust-item .num');
+  var counted = false;
+  function runCounters(){
+    if(counted) return; counted = true;
+    counters.forEach(function(el){
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      var start = 0, dur = 1400, startTime = null;
+      function step(ts){
+        if(!startTime) startTime = ts;
+        var progress = Math.min((ts - startTime) / dur, 1);
+        var val = Math.floor(progress * target);
+        el.textContent = val + suffix;
+        if(progress < 1) requestAnimationFrame(step);
+        else el.textContent = target + suffix;
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var trustSection = document.querySelector('.trust');
+  if(trustSection){
+    var trustIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) runCounters(); });
+    }, {threshold:0.4});
+    trustIo.observe(trustSection);
+  }
+
+  // Performance bars
+  var perfSection = document.querySelector('.performance');
+  var perfDone = false;
+  if(perfSection){
+    var perfIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting && !perfDone){
+          perfDone = true;
+          document.querySelectorAll('.bar-fill').forEach(function(bar){
+            bar.style.width = bar.getAttribute('data-fill') + '%';
+          });
+        }
+      });
+    }, {threshold:0.3});
+    perfIo.observe(perfSection);
+  }
+
+  // Timeline active state on scroll
+  var steps = document.querySelectorAll('.t-step');
+  var stepIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('active'); });
+  }, {threshold:0.5});
+  steps.forEach(function(s){ stepIo.observe(s); });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Testimonials — infinite marquee with swipe support
+  var tWrap = document.getElementById('tWrap');
+  var tTrack = document.getElementById('tTrack');
+  if(tWrap && tTrack){
+    var dragging = false, startX = 0, startTranslate = 0, currentTranslate = 0;
+    function getTranslateX(el){
+      var st = window.getComputedStyle(el);
+      var m = st.transform;
+      if(m === 'none') return 0;
+      var vals = m.match(/matrix.*\((.+)\)/)[1].split(', ');
+      return parseFloat(vals[4]) || 0;
+    }
+    function onDragStart(x){
+      dragging = true;
+      startX = x;
+      startTranslate = getTranslateX(tTrack);
+      tTrack.style.animationPlayState = 'paused';
+      tTrack.style.transition = 'none';
+    }
+    function onDragMove(x){
+      if(!dragging) return;
+      currentTranslate = startTranslate + (x - startX);
+      tTrack.style.transform = 'translateX(' + currentTranslate + 'px)';
+    }
+    function onDragEnd(){
+      if(!dragging) return;
+      dragging = false;
+      // Resume the CSS marquee animation smoothly from wherever the user left it
+      tTrack.style.transition = '';
+      tTrack.style.transform = '';
+      tTrack.style.animationPlayState = 'running';
+    }
+    tWrap.addEventListener('touchstart', function(e){ onDragStart(e.touches[0].clientX); }, {passive:true});
+    tWrap.addEventListener('touchmove', function(e){ onDragMove(e.touches[0].clientX); }, {passive:true});
+    tWrap.addEventListener('touchend', onDragEnd);
+    tWrap.addEventListener('mousedown', function(e){ onDragStart(e.clientX); e.preventDefault(); });
+    window.addEventListener('mousemove', function(e){ onDragMove(e.clientX); });
+    window.addEventListener('mouseup', onDragEnd);
+  }
+
+  // Free Callback form → WhatsApp
+  var form = document.getElementById('inquiryForm');
+  var success = document.getElementById('formSuccess');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    var studentName = document.getElementById('cbStudent').value.trim();
+    var parentName = document.getElementById('cbParent').value.trim();
+    var studentClass = document.getElementById('cbClass').value;
+    var mobile = document.getElementById('cbMobile').value.trim();
+    var preferredTime = document.getElementById('cbTime').value;
+    var message = document.getElementById('cbMessage').value.trim();
+    var submittedAt = new Date().toLocaleString('en-IN', {dateStyle:'medium', timeStyle:'short'});
+
+    // Save the enquiry locally so it can later be synced to a real admin
+    // dashboard / CRM. Swap this block for a fetch() to your own backend
+    // (which can then forward it via the WhatsApp Business API) once one exists.
+    try{
+      var log = JSON.parse(localStorage.getItem('dmc_callback_requests') || '[]');
+      log.push({studentName, parentName, studentClass, mobile, preferredTime, message, submittedAt});
+      localStorage.setItem('dmc_callback_requests', JSON.stringify(log));
+    }catch(err){ /* storage unavailable — safe to ignore */ }
+
+    var waText =
+      'New Callback Request — DMC CENTER%0A' +
+      '--------------------------%0A' +
+      'Student Name: ' + encodeURIComponent(studentName) + '%0A' +
+      'Parent Name: ' + encodeURIComponent(parentName) + '%0A' +
+      'Class: ' + encodeURIComponent(studentClass) + '%0A' +
+      'Mobile Number: ' + encodeURIComponent(mobile) + '%0A' +
+      'Preferred Time: ' + encodeURIComponent(preferredTime) + '%0A' +
+      'Message: ' + encodeURIComponent(message || '—') + '%0A' +
+      'Submitted: ' + encodeURIComponent(submittedAt);
+
+    var waNumber = (window.DMC_CONFIG && window.DMC_CONFIG.WHATSAPP_NUMBER) || '918076659980';
+    var waUrl = 'https://wa.me/' + waNumber + '?text=' + waText;
+
+    success.classList.add('show');
+    window.open(waUrl, '_blank', 'noopener');
+    form.reset();
+  });
+
+  // Exit intent popup (desktop only)
+  var exitOverlay = document.getElementById('exitOverlay');
+  var exitShown = false;
+  document.addEventListener('mouseout', function(e){
+    if(window.innerWidth < 900) return;
+    if(!e.relatedTarget && e.clientY < 10 && !exitShown){
+      exitShown = true;
+      exitOverlay.classList.add('show');
+    }
+  });
+  document.getElementById('exitClose').addEventListener('click', function(){
+    exitOverlay.classList.remove('show');
+  });
+  document.getElementById('exitCta').addEventListener('click', function(){
+    exitOverlay.classList.remove('show');
+  });
+  exitOverlay.addEventListener('click', function(e){
+    if(e.target === exitOverlay) exitOverlay.classList.remove('show');
+  });
+
+  // ===== RAZORPAY CHECKOUT =====
+  var payOverlay = document.getElementById('payOverlay');
+  var payCard = document.getElementById('payCard');
+  document.getElementById('payClose').addEventListener('click', function(){ payOverlay.classList.remove('show'); });
+  payOverlay.addEventListener('click', function(e){ if(e.target === payOverlay) payOverlay.classList.remove('show'); });
+
+  window.openRazorpayCheckout = async function(courseName, amount){
+    if(typeof Razorpay === 'undefined'){
+      alert('The payment gateway script did not load (check your internet connection) — please try again.');
+      return;
+    }
+    if(!window.DMC_CONFIG || !window.DMC_CONFIG.RAZORPAY_KEY_ID || window.DMC_CONFIG.RAZORPAY_KEY_ID === 'RAZORPAY_KEY_ID_PLACEHOLDER'){
+      alert('Razorpay is not configured yet.\n\nAdd your Key ID in the DMC_CONFIG script near the top of this file (window.DMC_CONFIG.RAZORPAY_KEY_ID) before this button can accept real payments.');
+      return;
+    }
+
+    // Step 1 (recommended for production): ask YOUR server to create a Razorpay
+    // order and return its order_id. This lets you verify the payment signature
+    // securely afterwards. If no backend is reachable yet, we fall back to a
+    // direct client-side checkout so the button still works during setup —
+    // switch this on once CREATE_ORDER_ENDPOINT exists.
+    var orderId = null;
+    try{
+      var res = await fetch(window.DMC_CONFIG.CREATE_ORDER_ENDPOINT, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ amount: amount * 100, currency:'INR', course: courseName })
+      });
+      if(res.ok){
+        var data = await res.json();
+        orderId = data.id;
+      }
+    }catch(err){
+      console.warn('[DMC] No order-creation backend found yet — using a direct client-side checkout for now.', err);
+    }
+
+    var options = {
+      key: window.DMC_CONFIG.RAZORPAY_KEY_ID,
+      amount: amount * 100,
+      currency: 'INR',
+      name: 'DMC CENTER',
+      description: courseName + ' — Monthly Fee',
+      image: 'assets/dmc-logo.png',
+      order_id: orderId || undefined,
+      theme:{ color:'#4F46E5' },
+      handler: function(response){ verifyAndShowReceipt(response, courseName, amount); },
+      modal:{ ondismiss: function(){ /* user closed the checkout — no action needed */ } }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.on('payment.failed', function(response){
+      showPaymentResult(false, courseName, amount, response.error);
+    });
+    rzp.open();
+  };
+
+  async function verifyAndShowReceipt(response, courseName, amount){
+    // Step 2 (required for production): send the payment_id, order_id, and
+    // signature to YOUR server, which must verify razorpay_signature using
+    // your Key SECRET before treating the payment as genuine. Never trust a
+    // client-side "success" callback alone.
+    var verified = false, verifiedByServer = false;
+    try{
+      var res = await fetch(window.DMC_CONFIG.VERIFY_PAYMENT_ENDPOINT, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(response)
+      });
+      verified = res.ok;
+      verifiedByServer = true;
+    }catch(err){
+      console.warn('[DMC] No verification backend found yet — showing an optimistic receipt for demo purposes only. Set up VERIFY_PAYMENT_ENDPOINT before going live.', err);
+      verified = true;
+    }
+
+    var record = {
+      paymentId: response.razorpay_payment_id,
+      orderId: response.razorpay_order_id || null,
+      course: courseName,
+      amount: amount,
+      date: new Date().toLocaleString('en-IN', {dateStyle:'medium', timeStyle:'short'}),
+      verified: verified,
+      verifiedByServer: verifiedByServer
+    };
+
+    // Store locally for now so nothing is lost — wire this to your admin
+    // system / database once a backend exists.
+    try{
+      var payments = JSON.parse(localStorage.getItem('dmc_payments') || '[]');
+      payments.push(record);
+      localStorage.setItem('dmc_payments', JSON.stringify(payments));
+    }catch(e){}
+
+    showPaymentResult(true, courseName, amount, null, record);
+  }
+
+  function showPaymentResult(success, courseName, amount, error, record){
+    if(success){
+      payCard.innerHTML =
+        '<button class="pay-close" id="payClose2" aria-label="Close">✕</button>' +
+        '<div class="pay-icon ok">✅</div>' +
+        '<h3>Payment Successful</h3>' +
+        '<p class="pay-msg">Your seat for <b>' + courseName + '</b> is confirmed. A confirmation will also be sent on WhatsApp.</p>' +
+        '<div class="receipt" id="receiptBlock">' +
+          '<div><span>Payment ID</span><span>' + (record ? record.paymentId : '—') + '</span></div>' +
+          '<div><span>Course</span><span>' + courseName + '</span></div>' +
+          '<div><span>Amount Paid</span><span>₹' + amount + '</span></div>' +
+          '<div><span>Date</span><span>' + (record ? record.date : '—') + '</span></div>' +
+        '</div>' +
+        '<div class="pay-actions">' +
+          '<button class="btn btn-secondary" id="downloadReceiptBtn">Download Receipt</button>' +
+          '<a class="btn btn-primary" href="https://wa.me/' + ((window.DMC_CONFIG && window.DMC_CONFIG.WHATSAPP_NUMBER) || '918076659980') + '" target="_blank" rel="noopener">Chat on WhatsApp</a>' +
+        '</div>';
+      document.getElementById('downloadReceiptBtn').addEventListener('click', function(){
+        var text = 'DMC CENTER — Payment Receipt\n' +
+          '----------------------------\n' +
+          'Payment ID: ' + (record ? record.paymentId : '—') + '\n' +
+          'Course: ' + courseName + '\n' +
+          'Amount Paid: Rs. ' + amount + '\n' +
+          'Date: ' + (record ? record.date : '—') + '\n';
+        var blob = new Blob([text], {type:'text/plain'});
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'DMC-CENTER-Receipt-' + (record ? record.paymentId : Date.now()) + '.txt';
+        a.click();
+      });
+    } else {
+      payCard.innerHTML =
+        '<button class="pay-close" id="payClose2" aria-label="Close">✕</button>' +
+        '<div class="pay-icon err">⚠️</div>' +
+        '<h3>Payment Failed</h3>' +
+        '<p class="pay-msg">' + (error && error.description ? error.description : 'Something went wrong and the payment could not be completed.') + ' You have not been charged.</p>' +
+        '<div class="pay-actions">' +
+          '<button class="btn btn-primary" id="retryPayBtn" onclick="openRazorpayCheckout(' + JSON.stringify(courseName) + ',' + amount + ')">Try Again</button>' +
+        '</div>';
+    }
+    document.getElementById('payClose2').addEventListener('click', function(){ payOverlay.classList.remove('show'); });
+    payOverlay.classList.add('show');
+  }
+})();
+</script>
+
+<!--
+  ===== BACKEND SETUP NOTES (Razorpay) =====
+  This is a static front-end file, so it cannot securely hold your Razorpay
+  Key SECRET or verify payments by itself. To go live you need a small
+  server (Node/PHP/Python — any stack) that exposes two endpoints:
+
+  1. POST /api/create-order
+     - Input: { amount, currency, course }
+     - Uses your Razorpay Key ID + Key SECRET to call
+       https://api.razorpay.com/v1/orders and returns { id: "order_xxx", ... }
+
+  2. POST /api/verify-payment
+     - Input: { razorpay_payment_id, razorpay_order_id, razorpay_signature }
+     - Recomputes the HMAC-SHA256 signature using your Key SECRET and
+       confirms it matches razorpay_signature before marking the order paid.
+     - Only after this check passes should enrollment be considered confirmed
+       and stored in your admin database.
+
+  Update window.DMC_CONFIG.CREATE_ORDER_ENDPOINT and VERIFY_PAYMENT_ENDPOINT
+  at the top of this file to point at your real server once it exists. Until
+  then, the checkout still works end-to-end for testing, but treat any
+  "success" as unverified.
+-->
+</body>
+</html>
