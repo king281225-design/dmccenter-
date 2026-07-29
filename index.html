@@ -144,13 +144,19 @@
   }
   .intro-sub{
     margin-top:8px; font-size:15px; color:var(--text-2); opacity:0;
-    animation:riseIn .8s var(--ease) forwards 1.2s; z-index:2;
+    animation:riseIn .8s var(--ease) forwards 1.2s; z-index:2; text-align:center; max-width:300px; padding:0 12px; line-height:1.6;
   }
   @keyframes riseIn{ to{opacity:1; transform:translateY(0);} from{opacity:0; transform:translateY(14px);} }
+  .intro-voice-hint{
+    margin-top:16px; border:1px solid #E2E1FA; background:#fff; color:var(--primary);
+    font-size:12.5px; font-weight:600; padding:8px 16px; border-radius:999px; cursor:pointer;
+    opacity:0; animation:riseIn .8s var(--ease) forwards 1.5s; z-index:2; transition:transform .3s, box-shadow .3s;
+  }
+  .intro-voice-hint:hover{transform:translateY(-2px); box-shadow:var(--shadow-soft);}
   .intro-bar{
     width:180px; height:4px; border-radius:4px; background:#E2E1FA; margin-top:26px; overflow:hidden; z-index:2;
   }
-  .intro-bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--primary),var(--secondary)); border-radius:4px; animation:loadbar 3.6s var(--ease) forwards;}
+  .intro-bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--primary),var(--secondary)); border-radius:4px; animation:loadbar 5.6s var(--ease) forwards;}
   @keyframes loadbar{to{width:100%;}}
 
   /* ===== HEADER ===== */
@@ -308,18 +314,18 @@
   /* ===== TESTIMONIALS (infinite marquee, glass cards) ===== */
   .testimonials{padding:90px 0;}
   .t-track-wrap{
-    max-width:100%; margin:0 auto; overflow:hidden; position:relative;
-    -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-    mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    width:100%; margin:0; overflow:hidden; position:relative;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image:linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
   }
-  .t-track{display:flex; gap:22px; width:max-content; animation:marquee 42s linear infinite; padding:6px 4px 20px;}
+  .t-track{display:flex; gap:20px; width:max-content; animation:marquee 42s linear infinite; padding:6px 20px 20px;}
   .t-track-wrap.paused .t-track, .t-track-wrap:hover .t-track{animation-play-state:paused;}
   @keyframes marquee{
     from{transform:translateX(0);}
     to{transform:translateX(-50%);}
   }
   .t-card{
-    width:340px; flex-shrink:0; padding:26px;
+    width:340px; max-width:80vw; flex-shrink:0; padding:26px;
     background:rgba(255,255,255,0.65);
     border:1px solid rgba(255,255,255,0.6);
     border-radius:var(--radius-md);
@@ -340,10 +346,16 @@
   .t-avatar svg{position:absolute; bottom:-2px; width:30px; height:30px;}
   .t-person b{font-size:13.5px; display:block;}
   .t-person span{font-size:12px; color:var(--text-2);}
-  .t-hint{text-align:center; font-size:12.5px; color:var(--text-2); margin-top:18px;}
+  .t-hint{text-align:center; font-size:12.5px; color:var(--text-2); margin-top:22px;}
+  @media (max-width:900px){
+    .t-track{animation-duration:34s; gap:16px; padding:6px 16px 18px;}
+    .t-card{width:300px; max-width:78vw; padding:22px;}
+  }
   @media (max-width:640px){
-    .t-track{animation-duration:28s;}
-    .t-card{width:82vw;}
+    .t-track{animation-duration:26s; gap:14px; padding:4px 16px 16px;}
+    .t-card{width:270px; max-width:80vw; padding:20px;}
+    .t-quote{font-size:13.5px; line-height:1.65;}
+    .t-avatar{width:38px; height:38px; font-size:12.5px;}
   }
 
   /* ===== FAQ ===== */
@@ -516,8 +528,12 @@
     <span style="left:92%; animation-delay:1.8s;">🎓</span>
   </div>
   <div class="intro-logo"><img src="assets/dmc-logo.png" alt="DMC CENTER"></div>
+  <audio id="welcomeAudio" preload="auto">
+    <source src="assets/welcome-voice-hindi.mp3" type="audio/mpeg">
+  </audio>
   <div class="intro-text">Welcome to DMC CENTER</div>
-  <div class="intro-sub">Start your learning journey with us</div>
+  <div class="intro-sub">डीएमसी सेंटर में आपका स्वागत है। हमारे साथ अपनी सीखने की यात्रा शुरू करें।</div>
+  <button type="button" class="intro-voice-hint" onclick="window.replayWelcomeVoice && window.replayWelcomeVoice()">🔊 Tap to hear welcome</button>
   <div class="intro-bar"><i></i></div>
 </div>
 
@@ -842,6 +858,7 @@
       <div class="eyebrow">Testimonials</div>
       <h2>What parents and students say</h2>
     </div>
+  </div>
     <div class="t-track-wrap" id="tWrap">
       <div class="t-track" id="tTrack">
         <!-- group A -->
@@ -858,9 +875,11 @@
         <div class="t-card" aria-hidden="true"><div class="t-stars">★★★★★</div><p class="t-quote">The teaching methods at DMC CENTER are amazing. Rajat Sir gives personal attention to every student and motivates us to perform better. Weekly tests and regular feedback have helped me improve my overall academic performance.</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#14B8A6,#4F46E5)">KA</div><div><b>Kavya</b><span>Class 7</span></div></div></div>
       </div>
     </div>
+  <div class="container">
     <p class="t-hint">Hover to pause · swipe to browse on mobile</p>
   </div>
 </section>
+
 
 <!-- ===== FAQ ===== -->
 <section class="faq">
@@ -980,11 +999,82 @@
 
 <script>
 (function(){
-  // Intro loader
-  window.addEventListener('load', function(){
-    setTimeout(function(){
-      document.getElementById('intro').classList.add('hide');
-    }, 3600);
+  // ===== Intro loader — timed to match the welcome voice, not a fixed guess =====
+  var introHidden = false;
+  function hideIntro(){
+    if(introHidden) return;
+    introHidden = true;
+    var el = document.getElementById('intro');
+    if(el) el.classList.add('hide');
+  }
+  // Safety net only — fires if audio/speech fails silently or the browser
+  // blocks it entirely, so the intro never gets stuck on screen.
+  var introSafetyTimer = setTimeout(hideIntro, 7500);
+
+  // ===== Sweet welcome voice-over (Hindi) =====
+  // 1st choice: a real recorded human voice file at assets/welcome-voice-hindi.mp3
+  // (see the note in chat for how to generate one). Falls back to the
+  // browser's synthetic Hindi voice only if that file is missing or blocked.
+  // Some browsers block audio/speech until the visitor interacts with the
+  // page at least once, so we try automatically on load AND on the very
+  // first tap/click/key press, whichever happens first.
+  var voiceSpoken = false;
+  function doSpeakWelcome(){
+    if(!('speechSynthesis' in window)){ setTimeout(hideIntro, 1600); return; }
+    var voices = speechSynthesis.getVoices();
+    if(!voices.length){
+      speechSynthesis.onvoiceschanged = function(){
+        speechSynthesis.onvoiceschanged = null;
+        doSpeakWelcome();
+      };
+      return;
+    }
+    var text = 'डीएमसी सेंटर में आपका स्वागत है। हमारे साथ अपनी सीखने की यात्रा शुरू करें।';
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'hi-IN';
+    // Prefer a real Hindi female voice if the browser/OS ships one
+    // (e.g. Google हिन्दी, Microsoft Swara/Kalpana, Lekha).
+    var preferred =
+      voices.find(function(v){ return v.lang && v.lang.toLowerCase() === 'hi-in' && /female|swara|kalpana|lekha|veena/i.test(v.name); }) ||
+      voices.find(function(v){ return v.lang && v.lang.toLowerCase() === 'hi-in'; }) ||
+      voices.find(function(v){ return /hindi/i.test(v.name); }) ||
+      voices.find(function(v){ return /neerja|priya|heera|india/i.test(v.name); }) ||
+      voices.find(function(v){ return v.lang && v.lang.toLowerCase() === 'en-in'; }) ||
+      voices[0];
+    if(preferred) utter.voice = preferred;
+    utter.pitch = 1.2;   // a touch higher — warmer, sweeter tone
+    utter.rate = 0.9;    // slightly slower — calm, welcoming pace
+    utter.volume = 1;
+    // Dismiss the intro right as the voice finishes, not on a fixed guess.
+    utter.onend = function(){ setTimeout(hideIntro, 500); };
+    utter.onerror = function(){ setTimeout(hideIntro, 800); };
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utter);
+  }
+  function speakWelcome(){
+    if(voiceSpoken) return;
+    voiceSpoken = true;
+    clearTimeout(introSafetyTimer);
+    introSafetyTimer = setTimeout(hideIntro, 9000); // generous net once voice has actually started
+    var audio = document.getElementById('welcomeAudio');
+    if(audio && audio.querySelector('source').getAttribute('src')){
+      audio.onended = function(){ setTimeout(hideIntro, 500); };
+      audio.onerror = function(){ doSpeakWelcome(); };
+      audio.play().catch(function(){ doSpeakWelcome(); });
+    } else {
+      doSpeakWelcome();
+    }
+  }
+  window.replayWelcomeVoice = function(){
+    voiceSpoken = false;
+    speakWelcome();
+  };
+  window.addEventListener('load', function(){ setTimeout(speakWelcome, 300); });
+  ['click','touchstart','keydown'].forEach(function(evt){
+    document.addEventListener(evt, function once(){
+      speakWelcome();
+      document.removeEventListener(evt, once);
+    });
   });
 
   // Mobile menu
